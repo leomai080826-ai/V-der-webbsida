@@ -1,0 +1,28 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    --outline: dotted 2px red;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+header {
+    padding: 1rem;
+}
+
+nav {
+    display: flex;
+    flex-direction: row; 
+    gap: 1rem;
+    padding: 0.5rem 1rem;
+}
+
+main {
+    flex-grow: 1;
+    padding: 1rem;
+}
