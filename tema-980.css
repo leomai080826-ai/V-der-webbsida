@@ -22,7 +22,7 @@
   --primary-contrast: hsl(0 0% 100%);
   --accent: hsl(173.2 80.4% 30%);
   --accent-contrast: hsl(0 0% 100%);
-  --secondary: hsl(193.3 47.4% 11.2%);
+  --secondary: hsl(192, 22%, 39%);
   --tertiary: hsl(251.1 47.4% 11.2%);
   --success: hsl(142.4 71.8% 29.2%);
   --warning: hsl(35.5 91.7% 32.9%);
@@ -50,7 +50,7 @@
   --primary-contrast: hsl(219.1 41.8% 10.8%);
   --accent: hsl(173.4 80.4% 42%);
   --accent-contrast: hsl(219.1 41.8% 10.8%);
-  --secondary: hsl(193.5 47.7% 42%);
+  --secondary: hsl(205, 35%, 35%);
   --tertiary: hsl(251.1 47.4% 62%);
   --success: hsl(141.9 69.2% 58%);
   --warning: hsl(47.9 95.8% 53.1%);
@@ -68,7 +68,7 @@
 [data-theme="light"] {
   --color-scheme: light;
   --bg: hsl(240 6.7% 97.1%);
-  --surface: hsl(0 0% 100%);
+  --surface: hsl(0, 0%, 84%);
   --surface-muted: hsl(240 10% 96.1%);
   --text: hsl(222.9 15.2% 18%);
   --muted: hsl(222.5 11.2% 42%);
@@ -78,7 +78,7 @@
   --primary-contrast: hsl(0 0% 100%);
   --accent: hsl(173.2 80.4% 30%);
   --accent-contrast: hsl(0 0% 100%);
-  --secondary: hsl(193.3 47.4% 11.2%);
+  --secondary: hsl(193, 78%, 86%);
   --tertiary: hsl(251.1 47.4% 11.2%);
   --success: hsl(142.4 71.8% 29.2%);
   --warning: hsl(35.5 91.7% 32.9%);
@@ -106,7 +106,7 @@
     --primary-contrast: hsl(219.1 41.8% 10.8%);
     --accent: hsl(173.4 80.4% 42%);
     --accent-contrast: hsl(219.1 41.8% 10.8%);
-    --secondary: hsl(193.5 47.7% 42%);
+    --secondary: hsl(193, 28%, 41%);
     --tertiary: hsl(251.1 47.4% 62%);
     --success: hsl(141.9 69.2% 58%);
     --warning: hsl(47.9 95.8% 53.1%);

@@ -1,6 +1,6 @@
 * {
-    margin: 0;
-    padding: 0;
+    margin: 0rem;
+    padding: 0rem;
     box-sizing: border-box;
     --outline: dotted 2px red;
 }
@@ -9,10 +9,16 @@ body {
     display: flex;
     flex-direction: column;
     height: 100vh;
+    padding: 0rem 2rem;
+    background: var(--bg);
 }
 
 header {
-    padding: 1rem;
+    padding: 0rem;
+    font-size: 5rem;
+    background: var(--primary);
+    text-align: center;
+    font-family: var(--font-heading);
 }
 
 nav {
@@ -20,9 +26,28 @@ nav {
     flex-direction: row; 
     gap: 1rem;
     padding: 0.5rem 1rem;
+    background: var(--surface);
+}
+a{
+    text-decoration: none;
+    color: black;
+    padding: 5px;
+}
+nav a:hover{
+  transition: all 0.35s ease-in-out;
+}
+.tab_active{
+    background-color: var(--tab-active) !important;
+    color: rgb(255, 255, 255) !important;
+}
+
+#mode {
+    margin-left: auto;
+
 }
 
 main {
     flex-grow: 1;
     padding: 1rem;
+    background: var(--secondary);
 }

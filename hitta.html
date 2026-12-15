@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>List</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="tema-980.css">
+    <script src="https://ld.j4rl.se/ld-theme-toggle.js" defer></script>
+</head>
+<body>
+    <header>
+    Skymood
+    </header>
+    <nav>
+        <a class="theme-button" href="index.html">Hem</a>
+        <a class="theme-button tab_active" href="hitta.html">Hitta</a>
+        <a class="theme-button" href="Om.html">Om</a>
+        <div id="mode">
+        <ld-theme-toggle></ld-theme-toggle>
+        </div>
+    </nav>
+<main>
+    <form id="cityForm">
+        <input type="text" id="cityInput" placeholder="Enter city name">
+        <input type="submit" value="Search">
+    </form>
+      <p id="city"> city</p>
+      <p id="temp"> temp</p>
+      <p id="time"> time</p>
+      <p id="wind"> wind</p>
+
+      <div id="forecast"></div>
+</main>
+
+    <script src="script.js"></script>
+</body>
+</html>
