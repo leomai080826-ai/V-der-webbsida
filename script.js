@@ -1,64 +1,80 @@
-navigator.geolocation.getCurrentPosition(position => {
-  const lat = position.coords.latitude;
-  const lon = position.coords.longitude;
-
-    fetch("https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=" + lat + "&longitude=" + lon + "&localityLanguage=en")
-    .then(response => response.json())
-    .then(place => {
-      document.getElementById("city").textContent = place.city || place.locality;
-    });
-
-  fetch("https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon + "&current=temperature_2m,wind_speed_10m&timezone=auto")
-    .then(response => response.json())
-    .then(data => {
-      document.getElementById("temp").textContent = data.current.temperature_2m + "°C";
-      document.getElementById("wind").textContent = data.current.wind_speed_10m + " km/h";
-    });
+// When the page loads: show weather for your location
+navigator.geolocation.getCurrentPosition(function(position) {
+  var lat = position.coords.latitude;
+  var lon = position.coords.longitude;
+  getCityName(lat, lon);
+  getWeather(lat, lon);
 });
 
-const cityForm = document.getElementById("cityForm");
+// When you search: run searchCity
+var cityForm = document.getElementById("cityForm");
 if (cityForm) {
-  cityForm.addEventListener("submit", event => {
-    event.preventDefault();
-    const cityInput = document.getElementById("cityInput").value;
+  cityForm.addEventListener("submit", searchCity);
+}
 
-    fetch("https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(cityInput) + "&count=1&language=en")
-      .then(response => response.json())
-      .then(result => {
-        if (!result.results) {
-          document.getElementById("city").textContent = "City not found";
-          return;
-        }
 
-        const place = result.results[0];
-        document.getElementById("city").textContent = place.name;
+function searchCity(event) {
+  event.preventDefault();
+  var city = document.getElementById("cityInput").value;
 
-        const lat = place.latitude;
-        const lon = place.longitude;
+  fetch("https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(city) + "&count=1&language=en")
+    .then(response => response.json())
+    .then(showSearchResult);
+}
 
-        fetch("https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon
-          + "&current=temperature_2m,wind_speed_10m"
-          + "&daily=temperature_2m_max,temperature_2m_min"
-          + "&timezone=auto")
-          .then(response => response.json())
-          .then(data => {
-            // Current weather
-            document.getElementById("temp").textContent = data.current.temperature_2m + "°C";
-            document.getElementById("wind").textContent = data.current.wind_speed_10m + " km/h";
-            document.getElementById("time").textContent = "Updated: " + data.current.time;
 
-            // 7-day forecast
-            const forecast = document.getElementById("forecast");
-            forecast.innerHTML = "";
+function showSearchResult(result) {
+  if (!result.results) {
+    document.getElementById("city").textContent = "City not found";
+    return;
+  }
 
-            for (let i = 0; i < data.daily.time.length; i++) {
-              const date = data.daily.time[i];
-              const max = data.daily.temperature_2m_max[i];
-              const min = data.daily.temperature_2m_min[i];
+  var place = result.results[0];
+  document.getElementById("city").textContent = place.name;
+  getWeather(place.latitude, place.longitude);
+}
 
-              forecast.innerHTML += "<p>" + date + ": " + min + "°C / " + max + "°C</p>";
-            }
-          });
-      });
-  });
+
+function getCityName(lat, lon) {
+  fetch("https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=" + lat + "&longitude=" + lon + "&localityLanguage=en")
+    .then(response => response.json())
+    .then(function(place) {
+      document.getElementById("city").textContent = place.city || place.locality;
+    });
+}
+
+
+function getWeather(lat, lon) {
+  var url = "https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon
+    + "&current=temperature_2m,wind_speed_10m"
+    + "&daily=temperature_2m_max,temperature_2m_min,precipitation_sum"
+    + "&timezone=auto";
+
+  fetch(url)
+    .then(response => response.json())
+    .then(showWeather);
+}
+
+
+function showWeather(data) {
+
+
+  showForecast(data);
+}
+
+
+function showForecast(data) {
+  var forecast = document.getElementById("forecast");
+  forecast.textContent = "";
+
+  for (var i = 0; i < 7; i++) {
+    var date = new Date(data.daily.time[i] + "T12:00");
+    var weekday = date.toLocaleDateString("en", { weekday: "long" });
+
+    var day = document.createElement("div");
+    day.id = "day" + i;
+    day.className = "day";
+    day.textContent = weekday + "   " + data.daily.temperature_2m_max[i] + "° / " + data.daily.temperature_2m_min[i] + "°   " + data.daily.precipitation_sum[i] + " mm";
+    forecast.appendChild(day);
+  }
 }
